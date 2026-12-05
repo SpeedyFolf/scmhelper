@@ -1,4 +1,3 @@
-
 local function createCuboid(x1, y1, z1, x2, y2, z2)
 	x1 = tonumber(x1)
 	y1 = tonumber(y1)
@@ -14,7 +13,7 @@ local function createCuboid(x1, y1, z1, x2, y2, z2)
 	local y = y1
 	if (y2 < y1) then
 		y = y2
-		
+
 	end
 	local z = z1
 	if (z2 < z1) then
@@ -96,17 +95,17 @@ opcodesDef = {"00A4:","00FE:","0395:","00FF:","01A6:","8100:","81AC:","80FE:","0
 function createMarkerForCode(code)
 	local arg = code:split(" ")
 	local opcode = arg[1]
-	
+
 	if opcode == "0395:" then
 		-- https://gtagmodding.com/opcode-database/opcode/0395/
 		--
 		-- The height might actually not have any affect?
 		--
-		-- 0395: clear_area 1 at -1944.025 135.5236 24.7109 radius 100.0 
-		-- 
+		-- 0395: clear_area 1 at -1944.025 135.5236 24.7109 radius 100.0
+		--
 		-- Tested ingame:
 		-- 0395: clear_area 1 at 2287.0 -1292.975 12 radius 25.0 (screenshot)
-		-- 0395: clear_area 1 at 2287.0 -1292.975 12.0 radius 25.0 
+		-- 0395: clear_area 1 at 2287.0 -1292.975 12.0 radius 25.0
 		-- 0395: clear_area 1 at 2287.0 -1292.975 120.0 radius 25.0
 		-- (All of these, with just the height different, seemed to work the same)
 		--
@@ -117,7 +116,7 @@ function createMarkerForCode(code)
 		--
 		-- sphere 0 = No marker
 		-- 00FE:   actor $PLAYER_ACTOR sphere 0 in_sphere 812.4495 -1343.488 12.532 radius 80.0 80.0 20.0
-		-- 00FF:   actor 40@ sphere 0 in_sphere -779.844 499.811 1367.571 radius 0.75 0.75 2.0 on_foot 
+		-- 00FF:   actor 40@ sphere 0 in_sphere -779.844 499.811 1367.571 radius 0.75 0.75 2.0 on_foot
 		--
 		-- Tested ingame:
 		-- 00FE:   actor $PLAYER_ACTOR sphere 0 in_sphere 2287.0 -1292.975 12.532 radius 80.0 80.0 14.0
@@ -129,17 +128,17 @@ function createMarkerForCode(code)
 		return createRadiusCuboid(arg[7], arg[8], arg[9], arg[11], arg[12], arg[13])
 
 	elseif opcode == "80FE:" then
-		-- 80FE:   not actor $PLAYER_ACTOR sphere 0 in_sphere $X_STUNT_MISSION_NRG500 $Y_STUNT_MISSION_NRG500 $Z_STUNT_MISSION_NRG500 radius 4.0 4.0 3.0 
+		-- 80FE:   not actor $PLAYER_ACTOR sphere 0 in_sphere $X_STUNT_MISSION_NRG500 $Y_STUNT_MISSION_NRG500 $Z_STUNT_MISSION_NRG500 radius 4.0 4.0 3.0
 		--
 		-- Tested ingame:
 		-- 80FE:   not actor $PLAYER_ACTOR sphere 1 in_sphere 2287.0 -1292.975 12.532 radius 20.0 4.0 30.0 (screenshot)
 		--
 		return createRadiusCuboid(arg[8], arg[9], arg[10], arg[12], arg[13], arg[14])
-	
+
 	elseif opcode == "8100:" then
 		-- Probably the same in regards to location as 00FE
 		--
-		-- 8100:   not actor $PLAYER_ACTOR in_sphere 7500.0 2478.34 200.0 radius 100.0 100.0 200.0 sphere 0 in_car 
+		-- 8100:   not actor $PLAYER_ACTOR in_sphere 7500.0 2478.34 200.0 radius 100.0 100.0 200.0 sphere 0 in_car
 		-- 8100:   not actor $PLAYER_ACTOR in_sphere 2287.0 -1292.975 12.532 radius 100.0 10.0 12.0 sphere 0 in_car (screenshot)
 		--
 		return createRadiusCuboid(arg[6], arg[7], arg[8], arg[10], arg[11], arg[12])
@@ -150,7 +149,7 @@ function createMarkerForCode(code)
 		-- 1 = marker
 		--
 		-- Tested ingame:
-		-- 00EC:   actor $PLAYER_ACTOR 1 near_point 2287.0 -1292.975 radius 40.0 10.0 
+		-- 00EC:   actor $PLAYER_ACTOR 1 near_point 2287.0 -1292.975 radius 40.0 10.0
 		-- 00EC:   actor $PLAYER_ACTOR 0 near_point 2217.0 -1292.975 radius 5.0 100.0 (screenshot)
 		--
 		return createRadiusRectangle(arg[6], arg[7], arg[9], arg[10])
@@ -161,9 +160,9 @@ function createMarkerForCode(code)
 		-- flag 1 = marker
 		--
 		-- Tested ingame:
-		-- 05F6:   actor $PLAYER_ACTOR in_rectangle_ll_corner_at 2287.0 -1292.975 lr_corner_at 2237.0 -1300.975 height 82.0 flag 0 
-		-- 05F6:   actor $PLAYER_ACTOR in_rectangle_ll_corner_at 2237.0 -1292.975 lr_corner_at 2287.0 -1300.975 height 20.0 flag 0 
-		-- 05F6:   actor $PLAYER_ACTOR in_rectangle_ll_corner_at 2237.0 -1300.975 lr_corner_at 2287.0 -1292.975 height 82.0 flag 0 
+		-- 05F6:   actor $PLAYER_ACTOR in_rectangle_ll_corner_at 2287.0 -1292.975 lr_corner_at 2237.0 -1300.975 height 82.0 flag 0
+		-- 05F6:   actor $PLAYER_ACTOR in_rectangle_ll_corner_at 2237.0 -1292.975 lr_corner_at 2287.0 -1300.975 height 20.0 flag 0
+		-- 05F6:   actor $PLAYER_ACTOR in_rectangle_ll_corner_at 2237.0 -1300.975 lr_corner_at 2287.0 -1292.975 height 82.0 flag 0
 		-- 05F6:   actor $PLAYER_ACTOR in_rectangle_ll_corner_at 2237.0 -1300.975 lr_corner_at 2217.0 -1292.975 height 12.0 flag 1 (screenshot)
 		--
 		return createAngledRectangle(arg[5], arg[6], arg[8], arg[9], arg[11])
@@ -172,7 +171,7 @@ function createMarkerForCode(code)
 		-- https://gtagmodding.com/opcode-database/opcode/00A4/
 		--
 		-- 00A4:   actor $PLAYER_ACTOR sphere 0 in_cube_cornerA 685.9716 -1433.523 11.0857 cornerB 965.9512 -1379.386 14.9731
-		-- 01A6:   actor $PLAYER_ACTOR sphere 0 in_cube_cornerA -777.827 510.0 1369.0 cornerB -797.0 494.0 1373.0 on_foot 
+		-- 01A6:   actor $PLAYER_ACTOR sphere 0 in_cube_cornerA -777.827 510.0 1369.0 cornerB -797.0 494.0 1373.0 on_foot
 		--
 		-- Tested ingame:
 		-- 00A4:   actor $PLAYER_ACTOR sphere 0 in_cube_cornerA 2287.0 -1299.975 26.0857 cornerB 2325.0 -1230.153 22.9731
@@ -182,9 +181,9 @@ function createMarkerForCode(code)
 		-- 01A6:   actor $PLAYER_ACTOR sphere 0 in_cube_cornerA 2287.0 -1299.975 26.0857 cornerB 2325.0 -1230.153 22.9731 on_foot (screenshot)
 		--
 		return createCuboid(arg[7], arg[8], arg[9], arg[11], arg[12], arg[13])
-	
+
 	elseif opcode == "81AC:" then
-		-- 81AC:   not car 112@ sphere 0 in_cube_cornerA 1636.319 1144.478 7.0 cornerB 1261.411 1780.672 14.0 stopped 
+		-- 81AC:   not car 112@ sphere 0 in_cube_cornerA 1636.319 1144.478 7.0 cornerB 1261.411 1780.672 14.0 stopped
 		--
 		-- Tested ingame:
 		-- 81AC:   not car $60 sphere 0 in_cube_cornerA 2287.0 -1292.975 32.532 cornerB 2227.0 -1282.975 12.532 stopped (screenshot)
@@ -193,7 +192,7 @@ function createMarkerForCode(code)
 	elseif opcode == "00B0:" then
 		-- https://gtagmodding.com/opcode-database/opcode/00B0/
 		--
-		-- 00B0:   car 316@ sphere 0 in_rectangle_cornerA 960.4431 2087.975 cornerB 996.5055 2182.153 
+		-- 00B0:   car 316@ sphere 0 in_rectangle_cornerA 960.4431 2087.975 cornerB 996.5055 2182.153
 		--
 		-- Tested ingame:
 		-- 00B0:   car $60 sphere 0 in_rectangle_cornerA 2287.0 -1292.975 cornerB 2297.0 -1230.153
@@ -210,7 +209,7 @@ function createMarkerForCode(code)
 		--
 		-- Tested ingame:
 		-- 03BA: clear_cars_from_cube_cornerA 2287.0 -1299.975 26.0857 cornerB 2325.0 -1180.153 22.9731 (screenshot)
-		-- 
+		--
 		return createCuboid(arg[3],arg[4],arg[5],arg[7],arg[8],arg[9])
 
 	elseif opcode ~= nil and opcode:starts(":") then

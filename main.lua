@@ -1,5 +1,3 @@
-
-
 local toggleGuiKey = "F4"
 
 
@@ -11,14 +9,14 @@ function enableDevMode(resource)
 	bindKey(toggleGuiKey,"down",toggleGui)
 	outputChatBox("Toggle SCM Helper GUI with "..toggleGuiKey)
 end
-addEventHandler("onClientResourceStart", getResourceRootElement(), enableDevMode)
+addEventHandler("onClientResourceStart", resourceRoot, enableDevMode)
 
 function disableDevMode(resource)
 	setDevelopmentMode(false)
 	outputChatBox("Disabled Development Mode")
 	closeGui()
 end
-addEventHandler("onClientResourceStop", getResourceRootElement(), disableDevMode)
+addEventHandler("onClientResourceStop", resourceRoot, disableDevMode)
 
 local originalWeather
 
@@ -57,7 +55,7 @@ function closeGui()
 	guiSetInputEnabled(false)
 	if wasFreecamEnabled then
 		-- Unfortunately this doesn't really work, since setFreecamEnabled doesn't take lookAt coordinates
-		-- (and it doesn't even take the angle from getCameraMatrix() but rather holds it in it's own variable)
+		-- (and it doesn't even take the angle from getCameraMatrix() but rather holds it in its own variable)
 		exports.freecam:setFreecamEnabled()
 	end
 	showCursor(false)
@@ -160,7 +158,7 @@ local function toggleMarkerForSelected()
 	else
 		local code = guiGridListGetItemText(gui.list, row, gui.codeColumn)
 		local result = createMarkerForCode(code)
-		
+
 		if result == false then
 			newState = "Error"
 		else
@@ -216,12 +214,12 @@ end
 
 local function listItemChanged()
 	local row,_ = guiGridListGetSelectedItem(gui.list)
-	
+
 	clearPreview()
 	if row == -1 then
 		return
 	end
-	
+
 	-- Jump to selected line
 	local codeLine = tonumber(guiGridListGetItemText(gui.list, row, gui.lineColumn))
 	guiMemoSetCaretIndex(gui.code, guiGetText(gui.code):len()) -- Jump to end first, so selected line is always at the top
@@ -302,7 +300,7 @@ local function handleKeyEvent(button, pressed)
 	end
 	if currentFocus == gui.list then
 		local row,_ = guiGridListGetSelectedItem(gui.list)
-		
+
 		if button == "w" then
 			if row == -1 then
 				-- Start from the bottom when nothing is selected
@@ -323,7 +321,7 @@ local function handleKeyEvent(button, pressed)
 				z = z+20
 			end
 			lastTeleportTo = marker
-			triggerServerEvent("teleportToMarker", getRootElement(), x, y, z)
+			triggerServerEvent("teleportToMarker", root, x, y, z)
 		elseif button == "g" then
 			cameraToSelected()
 		end
@@ -374,4 +372,4 @@ function createGui()
 	addEventHandler("onClientGUIFocus", gui.window, handleFocusEvent)
 end
 
-addEventHandler("onClientKey", getRootElement(), handleKeyEvent)
+addEventHandler("onClientKey", root, handleKeyEvent)
